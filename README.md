@@ -47,7 +47,7 @@
       align="left" 
       alt="GitHub Stats" 
       height="200" 
-      src="https://github-stats-extended.vercel.app/api?username=ruanvictorrr&show_icons=true&include_all_commits=true&theme=dark_github" 
+      src="https://raw.githubusercontent.com/ruanvictorrr/ruanvictorrr/cartao/stats.svg" 
   />
 
   <img 
