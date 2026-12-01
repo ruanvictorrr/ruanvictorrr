@@ -1,0 +1,34 @@
+name: Cartão de estatísticas
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # todo dia às 03:17 de Recife
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: cartao
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Gerar o cartão
+        env:
+          TOKEN: ${{ secrets.TOKEN_CARTAO }} # só leitura
+          DONO: ${{ github.repository_owner }}
+        run: python3 scripts/cartao.py
+
+      # A branch "cartao" guarda só a última imagem, para não encher o histórico da main.
+      - name: Publicar na branch cartao
+        run: |
+          cd cartao
+          git init -q -b cartao
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.svg
+          git commit -q -m "chore(cartao): atualiza estatísticas"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" cartao
